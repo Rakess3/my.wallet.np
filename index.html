@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mero Bachat — Digital Wallet</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- ═══════════════ LOGIN PAGE ═══════════════ -->
+<div class="page active" id="login-page">
+  <div class="login-card">
+    <div class="logo">Mero Khata</div>
+    <div class="logo-sub">Your money, elevated</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="tab-panel active" id="tab-login">
+      <div class="error-msg" id="login-error">Invalid email or password. Try demo@vaulta.com / 123456</div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="login-email" placeholder="your@email.com" value="bamrakesh62@gmail.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="••••••••" value="123456">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+      <div class="demo-hint">Demo: <span onclick="fillDemo()">bamrakesh62@gmail.com</span></div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="tab-panel" id="tab-signup">
+      <div class="error-msg" id="signup-error"></div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" type="text" id="signup-name" placeholder="Alex Johnson">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="signup-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="signup-pass" placeholder="Min. 6 characters">
+      </div>
+      <button class="btn-primary" onclick="doSignup()">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ APP PAGE ═══════════════ -->
+<div class="page" id="app-page">
+  <header>
+    <div class="header-logo">Mero Khata</div>
+    <div class="header-right">
+      <div class="notif-btn"><span>🔔</span><div class="notif-dot"></div></div>
+      <div class="avatar" id="user-avatar">AJ</div>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- ── HOME ────────────────────── -->
+    <div class="screen active" id="screen-home">
+      <div class="balance-card">
+        <div class="balance-label">Total Balance</div>
+        <div class="balance-amount" id="disp-balance">$12,840.50</div>
+        <div class="balance-meta">
+          <div class="balance-meta-item">
+            <div class="balance-meta-label">Income</div>
+            <div class="balance-meta-val up">+$3,200</div>
+          </div>
+          <div class="balance-meta-item">
+            <div class="balance-meta-label">Expenses</div>
+            <div class="balance-meta-val down">-$1,040</div>
+          </div>
+          <div class="balance-meta-item">
+            <div class="balance-meta-label">Savings</div>
+            <div class="balance-meta-val">$5,000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="qa-btn" onclick="goScreen('send')">
+          <div class="qa-icon send">↑</div>
+          <div class="qa-label">Send</div>
+        </div>
+        <div class="qa-btn" onclick="goScreen('receive')">
+          <div class="qa-icon recv">↓</div>
+          <div class="qa-label">Receive</div>
+        </div>
+        <div class="qa-btn" onclick="showToast('Top-up coming soon!')">
+          <div class="qa-icon topup">+</div>
+          <div class="qa-label">Top Up</div>
+        </div>
+        <div class="qa-btn" onclick="showToast('More features soon!')">
+          <div class="qa-icon more">⋯</div>
+          <div class="qa-label">More</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">My Cards</div>
+        <div class="section-link" onclick="showToast('Card manager coming soon!')">+ Add</div>
+      </div>
+      <div class="cards-row">
+        <div class="mini-card visa">
+          <div class="mc-label">VISA PLATINUM</div>
+          <div class="mc-num">•••• •••• •••• 4821</div>
+        </div>
+        <div class="mini-card mc">
+          <div class="mc-chip">
+            <div class="chip-circle chip-r"></div>
+            <div class="chip-circle chip-o"></div>
+          </div>
+          <div class="mc-label">MASTERCARD</div>
+          <div class="mc-num">•••• •••• •••• 9341</div>
+        </div>
+        <div class="mini-card add" onclick="showToast('Add card coming soon!')">
+          <div class="add-icon">+</div>
+          <div class="add-txt">Add Card</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Recent Transactions</div>
+        <div class="section-link" onclick="goNav('history')">View All</div>
+      </div>
+      <div class="tx-list" id="recent-tx"></div>
+    </div>
+
+    <!-- ── SEND ─────────────────────── -->
+    <div class="screen" id="screen-send">
+      <div class="screen-header">
+        <div class="back-btn" onclick="goScreen('home')">←</div>
+        <div class="screen-title">Send Money</div>
+      </div>
+
+      <div id="send-form">
+        <div class="section-title" style="margin-bottom:0.75rem">Recent Contacts</div>
+        <div class="contact-grid" id="contact-list"></div>
+
+        <div class="form-group">
+          <label class="form-label">Send To</label>
+          <input class="form-input" type="text" id="send-to" placeholder="Name or @handle">
+        </div>
+
+        <div class="amount-input-wrap">
+          <div class="amount-display">
+            <span class="currency">$</span>
+            <span id="amount-disp">0</span>
+          </div>
+          <input class="amount-note-input" type="text" id="send-note" placeholder="Add a note...">
+        </div>
+
+        <div class="numpad" id="numpad"></div>
+
+        <button class="btn-primary" onclick="doSend()">Send →</button>
+      </div>
+
+      <div class="send-success" id="send-success">
+        <div class="success-circle">✓</div>
+        <div class="success-title">Money Sent!</div>
+        <div class="success-sub" id="success-sub">$50 sent to Sarah K.</div>
+        <button class="btn-primary" onclick="resetSend()">Done</button>
+      </div>
+    </div>
+
+    <!-- ── RECEIVE ──────────────────── -->
+    <div class="screen" id="screen-receive">
+      <div class="screen-header">
+        <div class="back-btn" onclick="goScreen('home')">←</div>
+        <div class="screen-title">Receive Money</div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem">Share your wallet address or QR code to receive payments.</p>
+      <div class="qr-wrap">
+        <canvas id="qr-canvas" width="150" height="150"></canvas>
+      </div>
+      <div class="wallet-addr" id="wallet-addr">vaulta://demo@vaulta.com/recv/ax8B2kQ9</div>
+      <button class="copy-btn" onclick="copyAddr()">📋 Copy Address</button>
+    </div>
+
+    <!-- ── HISTORY ──────────────────── -->
+    <div class="screen" id="screen-history">
+      <div class="section-title" style="padding:1.25rem 0 1rem">Transaction History</div>
+      <div class="filter-tabs">
+        <button class="filter-chip active" onclick="filterTx('all',this)">All</button>
+        <button class="filter-chip" onclick="filterTx('credit',this)">Income</button>
+        <button class="filter-chip" onclick="filterTx('debit',this)">Expenses</button>
+        <button class="filter-chip" onclick="filterTx('transfer',this)">Transfers</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- ── PROFILE ──────────────────── -->
+    <div class="screen" id="screen-profile">
+      <div class="profile-hero">
+        <div class="profile-avatar" id="profile-avatar">AJ</div>
+        <div class="profile-name" id="profile-name">Alex Johnson</div>
+        <div class="profile-email" id="profile-email">demo@vaulta.com</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--success)">47</div>
+          <div class="stat-lbl">Transactions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">$12.8k</div>
+          <div class="stat-lbl">Balance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--gold)">Gold</div>
+          <div class="stat-lbl">Tier</div>
+        </div>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-item" onclick="showToast('Profile editing coming soon!')">
+          <div class="setting-icon" style="background:rgba(91,158,240,0.12)">👤</div>
+          <div class="setting-text">
+            <div class="setting-title">Edit Profile</div>
+            <div class="setting-sub">Update your personal info</div>
+          </div>
+          <div class="setting-arrow">›</div>
+        </div>
+        <div class="setting-item" onclick="showToast('Security settings coming soon!')">
+          <div class="setting-icon" style="background:rgba(201,168,76,0.12)">🔒</div>
+          <div class="setting-text">
+            <div class="setting-title">Security</div>
+            <div class="setting-sub">Biometrics, PIN, 2FA</div>
+          </div>
+          <div class="setting-arrow">›</div>
+        </div>
+        <div class="setting-item" onclick="showToast('Notifications settings coming soon!')">
+          <div class="setting-icon" style="background:rgba(46,204,138,0.12)">🔔</div>
+          <div class="setting-text">
+            <div class="setting-title">Notifications</div>
+            <div class="setting-sub">Alerts & updates</div>
+          </div>
+          <div class="setting-arrow">›</div>
+        </div>
+        <div class="setting-item" onclick="showToast('Help center coming soon!')">
+          <div class="setting-icon" style="background:rgba(255,255,255,0.05)">❓</div>
+          <div class="setting-text">
+            <div class="setting-title">Help & Support</div>
+            <div class="setting-sub">FAQs, contact us</div>
+          </div>
+          <div class="setting-arrow">›</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+
+  </div><!-- /main -->
+
+  <nav>
+    <div class="nav-item active" id="nav-home" onclick="goNav('home')">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Home</div>
+    </div>
+    <div class="nav-item" id="nav-history" onclick="goNav('history')">
+      <div class="nav-icon">📋</div>
+      <div class="nav-label">History</div>
+    </div>
+    <div class="nav-center-wrap" onclick="goScreen('send')">
+      <div class="nav-center">↑</div>
+    </div>
+    <div class="nav-item" id="nav-receive" onclick="goNav('receive')">
+      <div class="nav-icon">↓</div>
+      <div class="nav-label">Receive</div>
+    </div>
+    <div class="nav-item" id="nav-profile" onclick="goNav('profile')">
+      <div class="nav-icon">👤</div>
+      <div class="nav-label">Profile</div>
+    </div>
+  </nav>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toast-msg"></span></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
